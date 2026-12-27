@@ -1,0 +1,2 @@
+openai>=3.76,<4
+python-dotenv>=1.2,<2

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ReAct Agent</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>ReAct Agent</h1>
+    <button id="lessons-button" class="quiet" type="button">Lessons</button>
+    <button id="new-chat" class="quiet" type="button">New chat</button>
+  </header>
+
+  <main id="scroller">
+    <div id="welcome" hidden>
+      <h2>Ask a question that takes a few steps</h2>
+      <p>The agent looks things up on Wikipedia, checks the weather and does exact math. You see each step as it happens.</p>
+      <div id="examples">
+        <button type="button">How many times taller is the Burj Khalifa than the Eiffel Tower?</button>
+        <button type="button">Is it warmer in Lahore or in London right now, and by how much?</button>
+        <button type="button">What is 17.5% of 48,250, plus 2 to the power of 12?</button>
+        <button type="button">Will it rain in Tokyo in the next three days?</button>
+      </div>
+    </div>
+    <div id="messages"></div>
+  </main>
+
+  <form id="composer">
+    <div class="field">
+      <textarea id="question" rows="1" maxlength="4000" placeholder="Ask a question" aria-label="Your question" autofocus></textarea>
+      <button id="send" type="submit">Send</button>
+      <button id="stop" type="button" hidden>Stop</button>
+    </div>
+  </form>
+
+  <div id="status" role="status" class="visually-hidden"></div>
+
+  <dialog id="lessons" aria-labelledby="lessons-title">
+    <div class="dialog-head">
+      <h2 id="lessons-title">Lessons learned</h2>
+      <form method="dialog"><button class="quiet">Close</button></form>
+    </div>
+    <p>Rules the agent saved after making mistakes. It rereads the relevant ones before each question.</p>
+    <ul id="lesson-list"></ul>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
